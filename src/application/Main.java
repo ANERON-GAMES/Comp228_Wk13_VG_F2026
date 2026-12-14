@@ -10,8 +10,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
@@ -52,6 +54,11 @@ public class Main extends Application {
 			grid.setHgap(10);
 			grid.setVgap(10);
 			grid.setPadding(new Insets(25, 25, 25, 25));
+			ColumnConstraints labelColumn = new ColumnConstraints();
+			labelColumn.setMinWidth(130);
+			ColumnConstraints fieldColumn = new ColumnConstraints();
+			fieldColumn.setHgrow(Priority.ALWAYS);
+			grid.getColumnConstraints().addAll(labelColumn, fieldColumn);
 
 			Text sceneTitle = new Text("Quick Pick Lotto");
 			sceneTitle.setFont(Font.font("Tahoma", FontWeight.NORMAL, 20));
@@ -92,13 +99,13 @@ public class Main extends Application {
 
 			statusLabel = new Label("Enter a range from 0 to 100 and the quantity of balls.");
 			statusLabel.setWrapText(true);
-			statusLabel.setMaxWidth(360);
+			statusLabel.setMaxWidth(380);
 			grid.add(new Label("Status Message:"), 0, 7);
 			grid.add(statusLabel, 1, 7);
 
 			generateButton.setOnAction(actionEvent -> startDraw());
 
-			Scene scene = new Scene(grid, 580, 480);
+			Scene scene = new Scene(grid, 600, 440);
 			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
 			primaryStage.setScene(scene);
 			primaryStage.show();
